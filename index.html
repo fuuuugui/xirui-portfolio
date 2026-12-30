@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黄曦锐 | Product &amp; Project Coordinator Intern</title>
+  <meta
+    name="description"
+    content="黄曦锐个人主页 — 产品经理 / 项目助理实习生。大连理工大学软件工程学院，以产品思维拆解痛点，以工程能力推动落地。"
+  />
+
+  <!-- Google Fonts: Cormorant Garamond + Inter + Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-stage="1">
+  <!-- Subtle ambient orbs & fine paper grain -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-mint"></div>
+    <div class="ambient-orb orb-blush"></div>
+    <div class="ambient-orb orb-mint-soft"></div>
+    <div class="paper-grain"></div>
+  </div>
+
+  <!-- Minimalist Glassmorphic Top Masthead + Stage Progress Bar -->
+  <header class="masthead" id="masthead">
+    <button type="button" class="masthead-brand" id="brandReset" aria-label="返回第一屏封面">
+      <span class="brand-dot"></span>
+      <span class="brand-en">XIRUI HUANG</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-cn">黄曦锐</span>
+    </button>
+
+    <nav class="masthead-nav" aria-label="章节切换">
+      <button class="nav-pill is-active" data-stage-target="1" type="button">
+        <span class="nav-num">01</span>
+        <span>封面</span>
+      </button>
+      <button class="nav-pill" data-stage-target="2" type="button">
+        <span class="nav-num">02</span>
+        <span>履历与能力</span>
+      </button>
+      <button class="nav-pill" data-stage-target="3" type="button">
+        <span class="nav-num">03</span>
+        <span>产品案例</span>
+      </button>
+    </nav>
+
+    <div class="masthead-right">
+      <div class="masthead-meta">
+        <div class="stage-progress-track" aria-hidden="true">
+          <div class="stage-progress-fill" id="stageProgressFill"></div>
+        </div>
+        <span class="status-pill">
+          <span class="status-pulse"></span>
+          <span>PM / 项目助理实习</span>
+        </span>
+      </div>
+
+      <!-- 右上角常驻「贴纸墙」入口 + 留言计数角标 -->
+      <button class="wall-entry-btn" id="openWallBtn" type="button" aria-label="打开访客贴纸墙">
+        <span class="wall-entry-icon" aria-hidden="true">✦</span>
+        <span>贴纸墙</span>
+        <span class="wall-count-badge" id="wallCountBadge">3</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-side Minimalist Stage Indicator Rail -->
+  <aside class="section-rail" aria-label="页面进度">
+    <button class="rail-dot is-active" data-stage-target="1" title="01 封面贴纸墙" type="button"></button>
+    <button class="rail-dot" data-stage-target="2" title="02 履历与能力" type="button"></button>
+    <button class="rail-dot" data-stage-target="3" title="03 产品案例拆解" type="button"></button>
+  </aside>
+
+  <!-- ======================================================================
+       STAGE 01：零文字、满屏贴纸瀑布堆叠（JS 动态生成 20~24 张贴纸）
+       ====================================================================== -->
+  <section id="stage-hero" class="stage stage-hero is-current" aria-label="个人贴纸视觉封面">
+    <div class="hero-sheet" id="heroSheet">
+      <!--
+        JS 动态排布 14 张独立彩色描边贴纸（每张仅出现 1 次，铺满全屏）：
+        assets/me-sticker-1.png ~ assets/me-sticker-8.png（已有抠图）
+        assets/me-sticker-9.png ~ assets/me-sticker-14.png（预留位，放入即自动生效）
+      -->
+      <div class="sticker-wall" id="stickerWall" aria-label="黄曦锐个人贴纸墙"></div>
+
+      <!-- 底部正中极克制呼吸感小爪印 / 微光触发胶囊 -->
+      <button class="hero-trigger-pill" id="heroTriggerBtn" type="button" aria-label="下滑或点击触发小猫推开封面">
+        <span class="trigger-paw" aria-hidden="true">🐾</span>
+        <span class="trigger-text">下滑或点击触发</span>
+        <span class="trigger-chevron" aria-hidden="true">↓</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       STAGE 02：教育背景与核心能力 + 轻量 Canvas 动态网格/柔光粒子连线
+       ====================================================================== -->
+  <section id="stage-profile" class="stage stage-profile" aria-label="教育背景与核心能力">
+    <!-- 轻量级 Canvas 动态网格与低饱和薄荷绿/淡粉柔光粒子连线 -->
+    <canvas id="profileMeshCanvas" class="profile-mesh-canvas" aria-hidden="true"></canvas>
+
+    <div class="profile-stage-inner" id="profileSheet">
+      <div class="profile-core" id="profileCore">
+        <div class="section-kicker">
+          <span class="kicker-num">02</span>
+          <span class="kicker-line"></span>
+          <span class="kicker-label">PROFILE &amp; CORE STRENGTHS</span>
+        </div>
+
+        <div class="identity-header">
+          <h1 class="profile-name" data-patrol-target="1">
+            黄曦锐
+            <span class="profile-name-en">Xirui Huang</span>
+          </h1>
+          <p class="target-role">
+            <span class="role-dot"></span>
+            目标岗位：<strong>产品经理 / 项目助理实习生</strong>
+          </p>
+        </div>
+
+        <!-- 教育背景（前置突出） -->
+        <div class="edu-spotlight">
+          <div class="edu-badge-row">
+            <span class="edu-tag">EDUCATION · 教育背景</span>
+            <span class="edu-year">本科大二</span>
+          </div>
+          <h2 class="edu-school" data-patrol-target="2">大连理工大学软件工程学院</h2>
+          <p class="edu-major">软件工程（Software Engineering）</p>
+          <p class="edu-note">
+            系统接受软件工程专业训练，能够用技术语言与研发同频沟通，以产品思维拆解真实需求并推动落地。
+          </p>
+        </div>
+
+        <!-- 核心技能胶囊标签 -->
+        <div class="skills-block">
+          <div class="skills-label" data-patrol-target="3">CORE CAPABILITIES · 核心能力</div>
+          <ul class="skill-capsules">
+            <li class="capsule capsule-mint">
+              <span class="capsule-icon" aria-hidden="true">◈</span>
+              <span>产品原型与需求拆解</span>
+            </li>
+            <li class="capsule capsule-blush">
+              <span class="capsule-icon" aria-hidden="true">✦</span>
+              <span>AI 大模型应用落地（Gemini / Ollama / 国产大模型）</span>
+            </li>
+            <li class="capsule capsule-mint">
+              <span class="capsule-icon" aria-hidden="true">◎</span>
+              <span>项目管理与跨团队协作</span>
+            </li>
+            <li class="capsule capsule-blush">
+              <span class="capsule-icon" aria-hidden="true">⌘</span>
+              <span>C/C++ 与微信小程序开发基础（GitHub / 微信开发者工具）</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="profile-footer-actions">
+          <button class="btn-soft-next" id="toCaseStudyBtn" type="button">
+            <span>查看产品案例拆解</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="btn-replay-cat" id="replayHeroBtn" type="button">
+            <span>回看第一屏贴纸墙</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="profile-scroll-cue" aria-hidden="true">
+        <span>继续下滑，由 AI 小人带你进入产品案例</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       STAGE 03：AI 虚拟小人引导的产品案例拆解（可内部流畅滚动）
+       ====================================================================== -->
+  <section id="stage-case" class="stage stage-case" aria-label="产品案例拆解">
+    <div class="case-scroll-shell" id="caseScrollShell">
+      <div class="case-container">
+        <!-- Section Header -->
+        <header class="case-header reveal-item">
+          <div class="section-kicker">
+            <span class="kicker-num">03</span>
+            <span class="kicker-line"></span>
+            <span class="kicker-label">PRODUCT CASE STUDY · 发现痛点 → 设计链路 → 技术落地</span>
+          </div>
+          <h2 class="case-title">
+            电子衣橱微信小程序
+            <span class="case-title-sub">AI-Powered Digital Wardrobe &amp; Virtual Try-On</span>
+          </h2>
+        </header>
+
+        <!-- 左右分栏：左侧 Sticky AI 虚拟小人引导 + 右侧三步产品叙事 -->
+        <div class="case-grid">
+          <!-- 左侧：AI 虚拟小人互动导览卡 -->
+          <aside class="ai-guide-rail" aria-label="AI 虚拟小人互动指引">
+            <div class="ai-guide-card">
+              <div class="ai-guide-top">
+                <span class="ai-badge">AI GUIDE · 曦锐的分身</span>
+                <span class="ai-step-indicator" id="aiStepBadge">STEP 01 / 03</span>
+              </div>
+
+              <!-- 保留 assets/ai-avatar.png -->
+              <div class="ai-avatar-stage">
+                <div class="ai-avatar-halo"></div>
+                <img
+                  src="assets/ai-avatar.png"
+                  alt="黄曦锐 AI 虚拟小形象"
+                  class="ai-avatar-img"
+                />
+              </div>
+
+              <!-- 动态对话气泡 -->
+              <div class="ai-dialogue-box" id="aiDialogueBox" aria-live="polite">
+                <p class="ai-dialogue-title" id="aiDialogueTitle">先聊聊我们是怎么发现痛点的 👀</p>
+                <p class="ai-dialogue-text" id="aiDialogueText">
+                  每天出门面对满衣柜衣服却“不知道穿什么”，网购也常因为无法直观预览上身效果而踩雷。我们把穿搭痛点抽象为「可视化试衣 + 决策闭环」。
+                </p>
+              </div>
+
+              <!-- 互动步进导航 -->
+              <div class="ai-stepper" role="tablist" aria-label="产品拆解步骤">
+                <button class="step-pill is-active" data-step="1" role="tab" aria-selected="true" type="button">
+                  <span class="step-num">01</span>
+                  <span class="step-name">产生困惑 · 发现痛点</span>
+                </button>
+                <button class="step-pill" data-step="2" role="tab" aria-selected="false" type="button">
+                  <span class="step-num">02</span>
+                  <span class="step-name">展示方案 · 交互链路</span>
+                </button>
+                <button class="step-pill" data-step="3" role="tab" aria-selected="false" type="button">
+                  <span class="step-num">03</span>
+                  <span class="step-name">技术落地 · 开源架构</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- 右侧：产品思维三部曲内容流 -->
+          <div class="case-narrative">
+            <!-- STEP 01：产生困惑（发现痛点） -->
+            <article class="narrative-card is-active reveal-item" data-narrative-step="1" id="step-1">
+              <div class="card-header-row">
+                <span class="stage-tag tag-blush">STAGE 01 · PAIN POINTS</span>
+                <span class="stage-subtitle">从真实生活困惑中提炼产品机会</span>
+              </div>
+
+              <h3 class="card-heading">为什么满衣柜衣服，出门还是“没衣服穿”？</h3>
+
+              <div class="confusion-grid">
+                <div class="confusion-bubble">
+                  <span class="q-mark">?</span>
+                  <div>
+                    <strong>决策疲劳</strong>
+                    <p>早八通勤时间紧，单品分散在衣柜深处，难以快速组合出得体搭配。</p>
+                  </div>
+                </div>
+                <div class="confusion-bubble">
+                  <span class="q-mark">?</span>
+                  <div>
+                    <strong>缺乏上身预期</strong>
+                    <p>网购看模特图很心动，但因身高体重差异，买回家常常版型不合。</p>
+                  </div>
+                </div>
+                <div class="confusion-bubble">
+                  <span class="q-mark">?</span>
+                  <div>
+                    <strong>换季与补单割裂</strong>
+                    <p>季节交替时不清楚衣柜缺什么基础款，容易重复消费。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="insight-callout">
+                <span class="insight-label">PRODUCT INSIGHT</span>
+                <p>
+                  核心痛点不是“衣服少”，而是<strong>缺乏数字化的单品管理 + 所见即所得的身材试穿反馈</strong>。因此产品定位为：无需下载、即用即走的<strong>「AI 电子衣橱微信小程序」</strong>。
+                </p>
+              </div>
+            </article>
+
+            <!-- STEP 02：展示方案（电子衣橱微信小程序 + 交互式原型体验） -->
+            <article class="narrative-card reveal-item" data-narrative-step="2" id="step-2">
+              <div class="card-header-row">
+                <span class="stage-tag tag-mint">STAGE 02 · SOLUTION &amp; PROTOTYPE</span>
+                <span class="stage-subtitle">可交互功能链路拆解（欢迎点击下方控件体验）</span>
+              </div>
+
+              <h3 class="card-heading">电子衣橱核心链路：虚拟试衣 × 身材参数 × 季节推荐</h3>
+
+              <div class="wardrobe-demo">
+                <!-- 左侧：迷你手机交互预览 -->
+                <div class="mini-phone">
+                  <div class="phone-notch">
+                    <span>AI 电子衣橱</span>
+                    <span class="phone-season-badge" id="phoneSeasonBadge">春季 · 18°C</span>
+                  </div>
+
+                  <div class="phone-stage">
+                    <div class="mannequin-preview" id="mannequinPreview">
+                      <div class="outfit-layer outfit-top" id="outfitTopCard">
+                        <span class="outfit-chip" id="topLabel">薄荷针织开衫</span>
+                      </div>
+                      <div class="outfit-layer outfit-bottom" id="outfitBottomCard">
+                        <span class="outfit-chip" id="bottomLabel">奶油白直筒西裤</span>
+                      </div>
+                    </div>
+
+                    <div class="fit-metrics">
+                      <span id="fitHeightReadout">165 cm</span>
+                      <span>·</span>
+                      <span id="fitBuildReadout">修身显比例</span>
+                      <span>·</span>
+                      <span class="fit-score" id="fitScore">匹配度 96%</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-rec-bar">
+                    <div class="rec-info">
+                      <span class="rec-tag">AI 补单建议</span>
+                      <span class="rec-name" id="taobaoItemName">低饱和帆布托特包</span>
+                    </div>
+                    <button class="taobao-jump-btn" id="taobaoJumpBtn" type="button">
+                      淘宝推荐 →
+                    </button>
+                  </div>
+                  <div class="taobao-toast" id="taobaoToast" role="status" aria-live="polite"></div>
+                </div>
+
+                <!-- 右侧：三大核心功能交互控制台 -->
+                <div class="demo-controls">
+                  <div class="control-group">
+                    <div class="control-title">
+                      <span class="ctrl-num">01</span>
+                      <span>AI 虚拟试衣 · 搭配切换</span>
+                    </div>
+                    <div class="outfit-presets" id="outfitPresets">
+                      <button
+                        class="preset-btn is-active"
+                        data-top="薄荷针织开衫"
+                        data-bottom="奶油白直筒西裤"
+                        data-top-color="#D8ECE5"
+                        data-bottom-color="#F6F1EA"
+                        data-score="96%"
+                        data-item="低饱和帆布托特包"
+                        type="button"
+                      >
+                        韩系通勤风
+                      </button>
+                      <button
+                        class="preset-btn"
+                        data-top="淡粉廓形衬衫"
+                        data-bottom="浅灰百褶半身裙"
+                        data-top-color="#F4DFE2"
+                        data-bottom-color="#E7E6EA"
+                        data-score="94%"
+                        data-item="银色极简锁骨链"
+                        type="button"
+                      >
+                        温柔学院风
+                      </button>
+                      <button
+                        class="preset-btn"
+                        data-top="燕麦短款风衣"
+                        data-bottom="水洗直筒牛仔裤"
+                        data-top-color="#EDE4D8"
+                        data-bottom-color="#D6E2EC"
+                        data-score="92%"
+                        data-item="复古焦糖乐福鞋"
+                        type="button"
+                      >
+                        松弛日常风
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="control-group">
+                    <div class="control-title">
+                      <span class="ctrl-num">02</span>
+                      <span>身材调节参数 · 版型动态适配</span>
+                    </div>
+                    <div class="slider-row">
+                      <label for="heightSlider">身高调节 <strong id="heightVal">165 cm</strong></label>
+                      <input type="range" id="heightSlider" min="152" max="182" value="165" />
+                    </div>
+                    <div class="slider-row">
+                      <label for="fitSlider">版型偏好 <strong id="fitVal">修身显比例</strong></label>
+                      <input type="range" id="fitSlider" min="1" max="3" value="2" />
+                    </div>
+                  </div>
+
+                  <div class="control-group">
+                    <div class="control-title">
+                      <span class="ctrl-num">03</span>
+                      <span>季节性穿搭 &amp; 淘宝推荐跳转</span>
+                    </div>
+                    <div class="season-tabs" id="seasonTabs">
+                      <button class="season-btn is-active" data-season="春季 · 18°C" data-tip="叠穿针织开衫，应对早晚温差" type="button">春</button>
+                      <button class="season-btn" data-season="夏季 · 28°C" data-tip="清爽亚麻与浅色系，提升视觉降温感" type="button">夏</button>
+                      <button class="season-btn" data-season="秋季 · 16°C" data-tip="风衣/西装叠穿，突出层次线条" type="button">秋</button>
+                      <button class="season-btn" data-season="冬季 · 4°C" data-tip="保暖内搭 + 廓形大衣，兼顾温度与比例" type="button">冬</button>
+                    </div>
+                    <p class="season-tip" id="seasonTip">叠穿针织开衫，应对早晚温差</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- STEP 03：技术落地与开源 -->
+            <article class="narrative-card reveal-item" data-narrative-step="3" id="step-3">
+              <div class="card-header-row">
+                <span class="stage-tag tag-mint">STAGE 03 · ENGINEERING &amp; OPEN SOURCE</span>
+                <span class="stage-subtitle">懂技术的产品人 · 从原型到可运行闭环</span>
+              </div>
+
+              <div class="oss-header">
+                <h3 class="card-heading">技术实现流程与 GitHub 开源</h3>
+                <a
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="github-pill"
+                  title="可替换为你的 GitHub 仓库地址"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>Open Source on GitHub</span>
+                  <span class="gh-arrow">↗</span>
+                </a>
+              </div>
+
+              <div class="arch-pipeline">
+                <div class="arch-node">
+                  <span class="arch-step">01</span>
+                  <h4>前端交互层</h4>
+                  <p>基于微信开发者工具构建原生小程序，完成衣橱分类、身材滑块参数绑定与卡片动效。</p>
+                  <div class="arch-tags">
+                    <span>WXML / WXSS</span>
+                    <span>小程序组件</span>
+                  </div>
+                </div>
+
+                <div class="arch-connector" aria-hidden="true">→</div>
+
+                <div class="arch-node">
+                  <span class="arch-step">02</span>
+                  <h4>大模型接口调用</h4>
+                  <p>结构化封装 Prompt，将季节、身材与单品标签传入大模型，输出个性化搭配与试衣指令。</p>
+                  <div class="arch-tags">
+                    <span>Prompt 编排</span>
+                    <span>JSON 结构化</span>
+                  </div>
+                </div>
+
+                <div class="arch-connector" aria-hidden="true">→</div>
+
+                <div class="arch-node">
+                  <span class="arch-step">03</span>
+                  <h4>国内网络适配方案</h4>
+                  <p>针对国内访问限制，设计云函数中转 + 国产大模型 / Ollama 本地联调的平滑降级方案。</p>
+                  <div class="arch-tags">
+                    <span>云函数代理</span>
+                    <span>国产模型适配</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 扩展经历区 -->
+        <div class="extended-section reveal-item">
+          <div class="extended-header">
+            <span class="kicker-label">MORE EXPERIENCES · 扩展实践与统筹经历</span>
+          </div>
+
+          <div class="extended-grid">
+            <article class="exp-card exp-mint">
+              <div class="exp-top">
+                <span class="exp-tag">AI-NATIVE WORKFLOW</span>
+                <span class="exp-index">01</span>
+              </div>
+              <h3 class="exp-title">使用 Google Antigravity 搭建个人交互主页</h3>
+              <p class="exp-desc">
+                主导韩系画报视觉规范定义、贴纸瀑布流与双角色空间推开转场设计，借助 AI-Native 开发工作流高效完成从 0 到 1 的架构落地。
+              </p>
+              <div class="exp-pills">
+                <span>审美定义</span>
+                <span>交互架构</span>
+                <span>AI 协同开发</span>
+              </div>
+            </article>
+
+            <article class="exp-card exp-blush">
+              <div class="exp-top">
+                <span class="exp-tag">PROJECT COORDINATION</span>
+                <span class="exp-index">02</span>
+              </div>
+              <h3 class="exp-title">AR/VR 智能眼镜小组课题统筹与英文展示</h3>
+              <p class="exp-desc">
+                在跨学科小组课题中负责需求拆解、成员分工与里程碑进度管理，整合产品调研与交互方案，并完成面向评委的全英文 Presentation。
+              </p>
+              <div class="exp-pills">
+                <span>进度统筹</span>
+                <span>跨团队协作</span>
+                <span>英文展示</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 极简页脚 -->
+        <footer class="portfolio-footer reveal-item">
+          <div class="footer-left">
+            <span class="footer-name">黄曦锐 · Xirui Huang</span>
+            <span class="footer-sub">大连理工大学软件工程学院 · 软件工程</span>
+          </div>
+          <div class="footer-actions">
+            <button class="footer-btn" id="copyEmailBtn" type="button" data-email="xirui.huang@example.com">
+              复制联系邮箱
+            </button>
+            <button class="footer-btn footer-btn-ghost" id="backToProfileBtn" type="button">
+              返回第二屏 ↑
+            </button>
+            <button class="footer-btn footer-btn-ghost" id="backToCoverBtn" type="button">
+              回到贴纸封面 ↑
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       常驻互动 AI 全身小人（巡逻 + 3 标题双击 + 鼠标跳跃 + 「给我留言」悬浮气泡）
+       ====================================================================== -->
+  <div class="patrol-ripple-layer" id="patrolRippleLayer" aria-hidden="true"></div>
+  <div
+    class="patrol-avatar"
+    id="patrolAvatar"
+    role="button"
+    tabindex="0"
+    aria-label="点击 AI 小人给我留言"
+  >
+    <!-- 固定跟随的极简「给我留言」胶囊气泡（不随小人水平翻转） -->
+    <span class="patrol-msg-pill" id="patrolMsgPill">给我留言</span>
+    <span class="patrol-reaction" id="patrolReaction" aria-hidden="true">✦</span>
+    <div class="patrol-sprite" id="patrolSprite">
+      <img src="assets/ai-avatar.png" alt="全身可爱 AI 小人" class="patrol-img" decoding="async" />
+    </div>
+    <span class="patrol-shadow" aria-hidden="true"></span>
+  </div>
+
+  <!-- ======================================================================
+       访客「贴纸墙」视图 + 飘出空白留言贴纸浮层（localStorage 持久化）
+       ====================================================================== -->
+  <div class="guestbook-modal" id="guestbookModal" role="dialog" aria-modal="true" aria-labelledby="gbTitle" hidden>
+    <div class="guestbook-backdrop" id="gbBackdrop"></div>
+    <div class="guestbook-sheet">
+      <header class="gb-header">
+        <div class="gb-title-group">
+          <span class="gb-kicker">STICKER GUESTBOOK · 访客留言记录</span>
+          <h2 class="gb-title" id="gbTitle">贴纸墙 <span class="gb-subtitle" id="gbCountText">已收集 3 张留言贴纸</span></h2>
+        </div>
+        <div class="gb-header-actions">
+          <button class="gb-btn-primary" id="gbNewNoteBtn" type="button">
+            <span>+ 飘出一张新贴纸</span>
+          </button>
+          <button class="gb-btn-close" id="gbCloseBtn" type="button" aria-label="关闭贴纸墙">
+            <span>收起 ✕</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="gb-hint-bar">
+        <span>拖动任意贴纸可自由整理位置 · 悬停查看留言时间 · 刷新页面后自动保留</span>
+      </div>
+
+      <!-- 贴纸墙画布（支持拖拽调整位置 + 悬停显示时间） -->
+      <div class="gb-board" id="guestbookBoard" aria-label="留言贴纸展示区"></div>
+
+      <!-- 飘出的空白留言贴纸编辑器 -->
+      <div class="composer-overlay" id="composerOverlay" hidden>
+        <div class="blank-sticker-card" id="blankStickerCard" style="--sticker-bg: #D8ECE5;">
+          <div class="blank-sticker-tape" aria-hidden="true"></div>
+          <div class="composer-top">
+            <span class="composer-label">NEW STICKER · 写下你的留言</span>
+            <button class="composer-cancel" id="composerCancelBtn" type="button" aria-label="取消书写">✕</button>
+          </div>
+
+          <form id="guestbookForm" class="composer-form">
+            <textarea
+              id="noteTextInput"
+              class="composer-textarea"
+              placeholder="你好曦锐！留下一句鼓励、面试反馈或打个招呼吧~"
+              maxlength="120"
+              rows="4"
+              required
+            ></textarea>
+
+            <div class="composer-row">
+              <input
+                type="text"
+                id="noteAuthorInput"
+                class="composer-author"
+                placeholder="你的昵称 / 身份（选填，默认神秘访客）"
+                maxlength="24"
+              />
+            </div>
+
+            <div class="composer-colors" role="radiogroup" aria-label="选择贴纸颜色">
+              <span class="color-label">贴纸底色：</span>
+              <button type="button" class="color-dot is-selected" data-color="#D8ECE5" style="background:#D8ECE5" title="薄荷绿" aria-label="薄荷绿"></button>
+              <button type="button" class="color-dot" data-color="#F4DFE2" style="background:#F4DFE2" title="淡粉" aria-label="淡粉"></button>
+              <button type="button" class="color-dot" data-color="#FBF0CE" style="background:#FBF0CE" title="奶油黄" aria-label="奶油黄"></button>
+              <button type="button" class="color-dot" data-color="#E6DFF5" style="background:#E6DFF5" title="浅紫" aria-label="浅紫"></button>
+              <button type="button" class="color-dot" data-color="#DCEBF5" style="background:#DCEBF5" title="冰蓝" aria-label="冰蓝"></button>
+            </div>
+
+            <div class="composer-actions">
+              <span class="char-count" id="charCount">0 / 120</span>
+              <button type="submit" class="btn-stick-it" id="stickItBtn">贴上去！✦</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       全局转场角色舞台（GPU 合成层：小猫慢跑推第一屏 / AI 小人冲刺推第二屏）
+       ====================================================================== -->
+  <div class="transition-overlay" id="transitionOverlay" aria-hidden="true">
+    <!-- 拖尾粒子画布（供 AI 小人冲刺薄荷绿+淡粉微光粒子使用） -->
+    <div class="trail-layer" id="trailLayer"></div>
+
+    <!-- 转场一角色：assets/cat.png（朝右慢跑推开第一屏） -->
+    <div class="runner-actor actor-cat" id="actorCat">
+      <img src="assets/cat.png" alt="" class="actor-img" decoding="async" />
+    </div>
+
+    <!-- 转场二角色：assets/ai-avatar.png（左下角冲刺到右下角） -->
+    <div class="runner-actor actor-avatar" id="actorAvatar">
+      <img src="assets/ai-avatar.png" alt="" class="actor-img" decoding="async" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
